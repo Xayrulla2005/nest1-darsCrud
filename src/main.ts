@@ -1,8 +1,19 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { InternalServerErrorException } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { AppModule } from "./app.module";
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
+async function Bootstrap() {
+    try{
+    const app= await NestFactory.create(AppModule);
+
+    app.setGlobalPrefix("api")
+
+     app.listen(3000, ()=>{
+        console.log("Ishladi");
+     })
+    }catch(error){
+        throw new InternalServerErrorException(error.message)
+    }
 }
-bootstrap();
+
+void Bootstrap()
